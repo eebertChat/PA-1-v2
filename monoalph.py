@@ -32,6 +32,15 @@ def encipher_dict(keyword):
         >>> len(set(cipher.values()))
         26
     """
+
+    keyword = keyword.upper()
+    cipher_key = ""
+
+    for letter in keyword + CIPHERTEXT_ALPHABET:
+        if letter in CIPHERTEXT_ALPHABET and letter not in cipher_key:
+            cipher_key += letter
+
+    return dict(zip(PLAINTEXT_ALPHABET, cipher_key))
     
 
 def decipher_dict(cipher_dict):
